@@ -5,7 +5,7 @@ This repository contains a basic implementation of a BPSK transmitter and receiv
 ## Overview
 
 - **Transmitter**: Generates BPSK modulated signals based on input bit sequences or text.  
-  **Note:** The transmitter is very simple and needs polishing. I believe there is a sharp discontinuity at the end of the packet because I just repeat the samples, which may cause some "noise" in the IQ constellation.
+  **Note:** The transmitter is very simple and needs polishing.
 
 - **Receiver**: Performs BPSK demodulation, including synchronization using a predefined sync word to handle basic packet framing.
 
@@ -24,6 +24,16 @@ https://x.com/gaoterop/status/1760787898398343671
 ## Usage
 
 The code is intended to be used with PlutoSDR hardware. It provides a foundation for experimenting with BPSK modulation and demodulation with packet synchronization.
+
+Run `python Modem.py`. It controls one Pluto, which can transmit and receive at the same time. Its window has a section for each, with its own settings and start button:
+
+1. Both sections open with the usual address of a Pluto, 192.168.2.1. If yours has another one, write it in both.
+2. Press **Start transmitting** and **Start receiving**, in any order.
+3. The big digits are the frequency of each section, and they can be changed at any time, also while it runs. Turn the mouse wheel over a digit to change it, or click on them to type a frequency in MHz.
+
+The spectrum shows both frequencies: a line at each one, and around it the band that the signal takes up. The transmitter is orange and the receiver is blue, and they are dim while they are stopped. The view is centred on the receiver. If the transmitter is too far for the receiver to hear it, its label stays at the edge.
+
+`Transmitter.py` and `Receiver.py` contain the two halves and are not run on their own.
 
 ## YouTube Video
 
